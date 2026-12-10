@@ -6,7 +6,7 @@ if ! mode=$(nightshift status); then
 fi
 
 case "$mode" in
-    on)  echo "󰖙 ON" ;;
+    on | auto | night) echo "󰖙 ON" ;;
     off) echo "󰖨 OFF" ;;
     *)
         echo "nightstatus: unexpected mode: $mode" >&2
