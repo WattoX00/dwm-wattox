@@ -1,10 +1,8 @@
+
 #!/usr/bin/env bash
 
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}"
 STATE_FILE="$STATE_DIR/nightshift"
-LOCATION_FILE="$HOME/.config/nightshift/location"
-
-LOCATION=""
 
 get_mode() {
   if [[ -r "$STATE_FILE" ]]; then
@@ -29,29 +27,6 @@ set_mode() {
   mkdir -p "$STATE_DIR" || return 1
 
   case "$mode" in
-  auto)
-    if [[ ! -r "$LOCATION_FILE" ]]; then
-      echo "nightshift: location file missing" >&2
-      return 1
-    fi
-
-    LOCATION="$(tr -d '[:space:]' <"$LOCATION_FILE")"
-
-    if [[ ! "$LOCATION" =~ ^-?[0-9]+([.][0-9]+)?:-?[0-9]+([.][0-9]+)?$ ]]; then
-      echo "nightshift: invalid location: $LOCATION" >&2
-      return 1
-    fi
-
-    stop_redshift
-
-    setsid -f redshift \
-      -m randr \
-      -l "$LOCATION" \
-      -t 5500:3000 \
-      </dev/null >/dev/null 2>&1
-
-    ;;
-
   night)
     stop_redshift
     redshift -O 3000 || return 1
@@ -72,12 +47,16 @@ set_mode() {
 }
 
 case "${1:-toggle}" in
-auto | night | off)
-  set_mode "$1"
+night)
+  set_mode night
   ;;
 
 on)
   set_mode night
+  ;;
+
+off)
+  set_mode off
   ;;
 
 toggle)
@@ -92,7 +71,7 @@ status)
   ;;
 
 *)
-  echo "Usage: nightshift {auto|night|on|off|toggle|status}" >&2
+  echo "Usage: nightshift {night|on|off|toggle|status}" >&2
   exit 1
   ;;
 esac
