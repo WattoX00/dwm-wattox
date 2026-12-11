@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
 
-if ! mode=$(nightshift status); then
-    echo "nightstatus: unable to determine nightshift mode" >&2
-    exit 1
-fi
+mode=$(nightshift status) || {
+  echo "nightstatus: unable to determine nightshift mode" >&2
+  exit 1
+}
 
 case "$mode" in
-    on | auto | night) echo "󰖙 ON" ;;
-    off) echo "󰖨 OFF" ;;
-    *)
-        echo "nightstatus: unexpected mode: $mode" >&2
-        exit 1
-        ;;
+on | auto | night)
+  printf '󰖙 ON\n'
+  ;;
+off)
+  printf '󰖨 OFF\n'
+  ;;
+*)
+  printf 'nightstatus: unexpected mode: %s\n' "$mode" >&2
+  exit 1
+  ;;
 esac
