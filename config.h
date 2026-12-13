@@ -102,6 +102,7 @@ static Key keys[] = {
     { MODKEY,                       XK_n,                      spawn,          {.v = discord} },
     { MODKEY|ShiftMask,             XK_s,                      spawn,          {.v = maps} },
     { MODKEY,                       XK_b,                      spawn,          SHCMD ("firefox")},
+    { 0,                            XK_Print,                  spawn,          SHCMD ("flameshot gui --clipboard") },
     { MODKEY,                       XK_p,                      spawn,          SHCMD ("mkdir -p \"$HOME/Pictures/screenshots\" && flameshot full -p \"$HOME/Pictures/screenshots/\"")},
     { MODKEY|ShiftMask,             XK_p,                      spawn,          SHCMD ("mkdir -p \"$HOME/Pictures/screenshots\" && flameshot gui -p \"$HOME/Pictures/screenshots/\"")},
     { MODKEY|ControlMask,           XK_p,                      spawn,          SHCMD ("flameshot gui --clipboard")},
